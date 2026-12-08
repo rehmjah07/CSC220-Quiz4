@@ -1,26 +1,33 @@
-
-#include <vector>
-#include <algorithm>
-using namespace std;
-
 class Solution {
-public:
-    int coinChange(vector<int>& coins, int amount) {
-        // Impossible sentinel value (max possible coins is `amount`)
-        int INF = amount + 1;
-        vector<int> dp(amount + 1, INF);
+    public int coinChange(int[] coins, int amt) {
+        // create the dp array
+        int[] dp = new int[amt + 1];
 
-        // 0 coins needed to make amount 0
-        dp[0] = 0;
-
-        for (int a = 1; a <= amount; ++a) {
-            for (int coin : coins) {
-                if (coin <= a && dp[a - coin] != INF) {
-                    dp[a] = min(dp[a], 1 + dp[a - coin]);
-                }
-            }
+        // populate it with 'inf'
+        for (int i = 0; i <= amt; ++i) {
+            dp[i] = amt + 1;
         }
 
-        return dp[amount] == INF ? -1 : dp[amount];
+        // starting at the smallest subproblem
+        dp[0] = 0;
+
+        // finding solution for amt > 0
+        for (int i = 1; i <= amt; ++i) {
+            for (int c : coins) {
+                if (i - c >= 0) {
+                    // dp relations
+                    dp[i] = Math.min(dp[i], 1 + dp[i-c]);
+                }
+                
+            }
+        }
+        
+        // checks if it is right, and if it is not then return -1
+        if (dp[amt] != amt + 1) {
+            return dp[amt];
+        }
+        else {
+            return -1;
+        }
     }
-};
+} 
