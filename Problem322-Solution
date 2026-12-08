@@ -1,1 +1,26 @@
 
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+class Solution {
+public:
+    int coinChange(vector<int>& coins, int amount) {
+        // Impossible sentinel value (max possible coins is `amount`)
+        int INF = amount + 1;
+        vector<int> dp(amount + 1, INF);
+
+        // 0 coins needed to make amount 0
+        dp[0] = 0;
+
+        for (int a = 1; a <= amount; ++a) {
+            for (int coin : coins) {
+                if (coin <= a && dp[a - coin] != INF) {
+                    dp[a] = min(dp[a], 1 + dp[a - coin]);
+                }
+            }
+        }
+
+        return dp[amount] == INF ? -1 : dp[amount];
+    }
+};
